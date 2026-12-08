@@ -5,3 +5,4 @@ from app.domains.room_formats.models import RoomFormat
 from app.domains.rooms.models import Building, Room
 from app.domains.users.models import User
 from app.domains.booking.models import Booking
+from app.domains.displays.models import DisplayDevice  # noqa: F401

@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends
 
 from app.core.dependencies import CurrentUser
 from app.db.postgres import dbDep
-from app.domains.users.schemas import UserResponse
+from app.domains.users.schemas import UserResponse, UserUpdate
 from app.domains.users.services import UserService
 
 router = APIRouter(
@@ -27,4 +27,11 @@ async def get_profile(
     ):
     return await service.get_user_by_id(user.id)
 
+@router.patch("/profile", response_model=UserResponse)
+async def update_profile(
+    user: CurrentUser,
+    service: UserServiceDep,
+    data: UserUpdate,
+    ):
+    return await service.update_user(user.id, data)
 

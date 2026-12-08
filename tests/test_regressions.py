@@ -30,7 +30,7 @@ from app.domains.users.schemas import UserUpdate
 from app.main import app
 
 
-async def request(application, method, path, body=None):
+async def request(application, method, path, body=None, headers=None):
     """ASGI-запрос без сервера, сети и дополнительных зависимостей."""
     sent = []
     received = False
@@ -49,7 +49,7 @@ async def request(application, method, path, body=None):
     scope = {
         "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
         "method": method, "scheme": "http", "path": url.path, "raw_path": url.path.encode(),
-        "root_path": "", "query_string": url.query.encode(), "headers": [(b"content-type", b"application/json")],
+        "root_path": "", "query_string": url.query.encode(), "headers": [(b"content-type", b"application/json"), *((k.lower().encode(), v.encode()) for k, v in (headers or {}).items())],
         "client": ("127.0.0.1", 1234), "server": ("test", 80),
     }
     try:

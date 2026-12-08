@@ -16,6 +16,7 @@ from app.domains.event_format.routes import router as event_format_routes
 from app.domains.rooms.buildings_routes import router as buildings_router
 from app.domains.rooms.routes import router as rooms_router
 from app.domains.users.routes import router as user_router
+from app.domains.displays.router import router as displays_router
 
 configure_logging()
 
@@ -48,6 +49,7 @@ app.include_router(bookings_router, prefix="/api")
 app.include_router(room_bookings_router, prefix="/api")
 app.include_router(booking_requests_router, prefix="/api")
 app.include_router(departments_router, prefix="/api")
+app.include_router(displays_router, prefix="/api")
 
 @app.get("/health")
 async def health():

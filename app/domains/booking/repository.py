@@ -108,3 +108,12 @@ class BookingRepository:
         self.db.add(booking)
         await self.db.flush() 
         return booking
+
+    async def list_for_display(self, room_id: int, start: datetime, end: datetime, limit: int) -> list[Booking]:
+        stmt = select(Booking).where(
+            Booking.room_id == room_id,
+            Booking.status == BookingStatus.APPROVED,
+            Booking.end_at > start,
+            Booking.start_at < end,
+        ).order_by(Booking.start_at, Booking.id).limit(limit)
+        return list((await self.db.scalars(stmt)).all())
